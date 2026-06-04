@@ -6,8 +6,8 @@ copyright = '© 2026 Duong Thai Minh. All rights reserved.'
 
 [languages]
   [languages.en]
-    languageName = "English"
-    languageCode = "en-us"
+    label = "English"
+    locale = "en-us"
     weight = 1
     contentDir = "content/en"
     title = "Ferez's blog"
@@ -15,8 +15,8 @@ copyright = '© 2026 Duong Thai Minh. All rights reserved.'
       description = "Personal blog powered by Hugo."
 
   [languages.vi]
-    languageName = "Tiếng Việt"
-    languageCode = "vi"
+    label = "Tiếng Việt"
+    locale = "vi"
     weight = 2
     contentDir = "content/vi"
     title = "Blog của Ferez"

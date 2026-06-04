@@ -18,7 +18,7 @@
       <div class="ms-auto d-flex gap-2">
         {{ range .AllTranslations }}
         <a class="btn btn-sm {{ if eq .Language.Lang $.Site.Language.Lang }}btn-secondary{{ else }}btn-outline-secondary{{ end }}"
-           href="{{ .Permalink }}">{{ .Language.LanguageName }}</a>
+           href="{{ .Permalink }}">{{ .Language.Label }}</a>
         {{ end }}
       </div>
     </div>
