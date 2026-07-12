@@ -17,6 +17,8 @@ Cả phòng gật đầu với ý tưởng gần như ngay. Bàn tới làm th�
 
 Bước ra khỏi phòng họp là tôi ôm lấy bàn phím ngay. Ngồi với Claude Code, cắm đầu một tiếng là hết veo quota 5 giờ. Buổi tối làm thêm một lần nữa, lại hết quota. Sáng hôm sau, trong daily, tôi tự hào mang ra một bản PoC demo. Cả team như đều biến thành nhân vật Anime, mắt to lên 10%. Họ bất ngờ, bất ngờ về ý tưởng có thể hiện thực hoá và struct lại suy nghĩ của cả team. Bất ngờ hơn là tốc độ ship của tôi quá đỗi khó tưởng tượng và khả năng có thể hoàn thành trong deadline được đưa lên hẳn một level. Tương lai của KPI quý này dường như sáng thêm 1 tone.
 
+![Naruto sốc mắt trắng dã, đúng biểu cảm của cả team khi thấy bản PoC](/images/shocked-naruto.png)
+
 Tôi hay nghĩ về chuyện này đúng như cái tôi viết trong bài trước, [AI là Máy Hơi Nước của Thế Kỷ 21](/vi/posts/21st-centurys-steam-turbine/): cái siết chặt việc làm phần mềm bây giờ không còn là số giờ ngồi gõ code nữa. Tôi không thắng vì code giỏi hơn ai trong phòng — tôi thắng vì từ lúc có ý tưởng tới lúc có thứ chạy được, tôi chỉ tốn một đêm và hai lần cháy quota, còn nhịp phản ứng bình thường của cả team tính bằng sprint.
 
 Nhưng tốc độ chỉ là một nửa chuyện. Nửa còn lại: tại sao không ai khác nghĩ ra hướng này trước tôi, dù họ giỏi hơn tôi cả chục bậc về kỹ thuật?

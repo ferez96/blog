@@ -1,0 +1,7 @@
+{{- $dest := .Destination -}}
+{{- if or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") (strings.HasPrefix $dest "//") -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} class="img-fluid">
+{{- else -}}
+{{- $clean := strings.TrimPrefix "/" $dest -}}
+<img src="{{ $clean | relURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} class="img-fluid">
+{{- end -}}

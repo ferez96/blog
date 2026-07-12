@@ -17,6 +17,8 @@ The room nodded on the concept almost immediately. Ask how, and it went quiet �
 
 I walked out of that meeting and grabbed my keyboard right away. Sat down with Claude Code, one hour in and I'd already burned through a full 5-hour quota. Did it again that evening, burned through a second one. Next morning, in standup, I proudly walked in with a working PoC demo. The whole team's eyes practically went anime-wide. They were surprised — surprised the idea could actually be built, and that it restructured how the whole team was thinking about the problem. Even more surprising was my shipping speed, borderline unbelievable, and suddenly hitting the deadline looked like a completely different level of achievable. This quarter's KPI outlook seemed to brighten by a shade.
 
+![Shocked Naruto, wide white eyes and all — pretty much the whole team's face looking at the PoC](/images/shocked-naruto.png)
+
 I keep coming back to something I wrote in my last post, [AI Is the Steam Engine of the 21st Century](/en/posts/21st-centurys-steam-turbine/): the bottleneck on shipping software isn't hours spent typing code anymore. I didn't win because I code better than anyone in that room. I won because the gap between having an idea and having something running took me one night and two blown quotas, while the team's normal response time gets measured in sprints.
 
 But speed is only half the story. The other half: why didn't anyone else in that room think of this first, when they're leagues ahead of me technically?
