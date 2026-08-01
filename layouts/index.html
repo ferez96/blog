@@ -1,15 +1,17 @@
 {{ define "main" }}
-<h1 class="h2 mb-4">Latest posts</h1>
-{{ if gt (len site.RegularPages) 0 }}
-<ul class="list-unstyled mb-0">
-  {{ range site.RegularPages.ByDate.Reverse }}
-  <li class="d-flex justify-content-between align-items-baseline gap-3 py-3 border-bottom">
-    <a href="{{ .RelPermalink }}" class="link-dark text-decoration-none">{{ .Title }}</a>
-    <small class="text-muted text-nowrap flex-shrink-0">{{ .Date.Format "2006-01-02" }}</small>
-  </li>
+<div class="list-page">
+  <h1 class="list-title">{{ if eq site.Language.Lang "vi" }}Bài mới nhất{{ else }}Latest posts{{ end }}</h1>
+  {{ if gt (len site.RegularPages) 0 }}
+  <ul class="post-list">
+    {{ range site.RegularPages.ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p class="empty">{{ if eq site.Language.Lang "vi" }}Chưa có bài nào.{{ else }}No posts yet.{{ end }}</p>
   {{ end }}
-</ul>
-{{ else }}
-<p class="text-secondary mb-0">No posts yet.</p>
-{{ end }}
+</div>
 {{ end }}

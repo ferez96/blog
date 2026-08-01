@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Blog của Ferez — print editorial
+   CSS thuần, không framework, không CDN. Xem CLAUDE.md mục UI.
+   ========================================================================== */
+
+/* --- tokens ------------------------------------------------------------- */
+:root {
+  --paper: #faf7f0;
+  --paper-deep: #f2ede2;
+  --ink: #21201d;
+  --ink-soft: #5c584f;
+  --ink-faint: #918b7e;
+  --rule: #ddd6c7;
+  --accent: #7a2e1e;
+  --accent-soft: rgba(122, 46, 30, 0.35);
+
+  --measure: 34rem;        /* bề rộng cột chữ trong bài */
+  --measure-wide: 46rem;   /* header, footer, trang danh sách */
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+           "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas,
+          "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1a1815;
+    --paper-deep: #232019;
+    --ink: #e6e0d4;
+    --ink-soft: #ada695;
+    --ink-faint: #7a7264;
+    --rule: #38332a;
+    --accent: #d98263;
+    --accent-soft: rgba(217, 130, 99, 0.4);
+  }
+}
+
+/* --- nền chung ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* --- header ------------------------------------------------------------- */
+.site-header { border-bottom: 1px solid var(--rule); }
+
+.site-header .inner {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.brand {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { color: var(--accent); }
+
+.lang {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.lang a {
+  color: var(--ink-faint);
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid transparent;
+}
+.lang a[aria-current="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.lang a:not([aria-current="true"]):hover { color: var(--ink-soft); }
+
+/* --- khung trang -------------------------------------------------------- */
+.site-main { flex: 1 0 auto; padding: 0 24px 100px; }
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+.site-footer .inner {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.site-footer a { color: var(--ink-faint); }
+.site-footer a:hover { color: var(--accent); }
+
+/* --- bài viết ----------------------------------------------------------- */
+.post { max-width: var(--measure); margin: 0 auto; }
+
+.post-title {
+  font-size: 2.5rem;
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  margin: 76px 0 0;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.post-meta {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
+  margin: 22px 0 8px;
+}
+
+.post-body {
+  border-top: 1px solid var(--rule);
+  padding-top: 44px;
+}
+
+.post-body p {
+  margin: 0 0 1.35em;
+  text-align: justify;
+  hyphens: auto;           /* trình duyệt có từ điển ngắt cho en, bỏ qua với vi */
+}
+
+/* Drop cap chỉ áp cho đoạn văn con trực tiếp đầu tiên.
+   Dùng `>` để không ăn nhầm vào <p> nằm trong <blockquote> mở bài. */
+.post-body > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.05em;
+  line-height: 0.82;
+  font-weight: 600;
+  color: var(--accent);
+  /* padding-top cho chữ hoa có dấu (Ô, Ế, Ằ) không bị cắt ngọn */
+  padding: 0.1em 0.09em 0 0;
+}
+
+.post-body strong { font-weight: 700; }
+.post-body em { font-style: italic; }
+
+.post-body a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+.post-body a:hover { border-bottom-color: var(--accent); }
+
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.78em;
+  background: var(--paper-deep);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+}
+
+.post-body pre {
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 0.78em;
+  line-height: 1.55;
+}
+.post-body pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.post-body blockquote {
+  margin: 1.8em 0;
+  padding: 0 2em;
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+.post-body blockquote p { text-align: center; }
+
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2em auto;
+}
+
+.post-body ul, .post-body ol { padding-left: 1.4em; margin: 0 0 1.35em; }
+.post-body li { margin-bottom: 0.4em; }
+
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.8em;
+  margin: 0 0 1.35em;
+}
+.post-body th, .post-body td {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 10px;
+  text-align: left;
+}
+.post-body th { font-weight: 600; }
+
+/* Dinkus: dấu phân cảnh kiểu sách in, thay <hr> mặc định */
+.post-body hr {
+  border: 0;
+  height: auto;
+  opacity: 1;
+  margin: 2.6em 0;
+  overflow: visible;
+}
+.post-body hr::before {
+  content: "\2766";
+  display: block;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 1.35em;
+  line-height: 1;
+}
+
+/* --- trang danh sách ---------------------------------------------------- */
+.list-page { max-width: var(--measure-wide); margin: 0 auto; }
+
+.list-title {
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 64px 0 32px;
+}
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+
+.post-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.post-list li:first-child { border-top: 1px solid var(--rule); }
+
+.post-list a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+.post-list a:hover { color: var(--accent); }
+
+.post-list time {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.empty { color: var(--ink-soft); font-style: italic; }
+
+/* --- comments ----------------------------------------------------------- */
+.comments {
+  max-width: var(--measure);
+  margin: 72px auto 0;
+  padding: 0 24px;
+  border-top: 1px solid var(--rule);
+}
+.comments h2 {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 36px 0 20px;
+}
+
+/* --- mobile ------------------------------------------------------------- */
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .post-title { font-size: 1.85rem; margin-top: 48px; }
+  .post-body { padding-top: 32px; }
+  /* measure hẹp + justify không ngắt từ dễ hở khoảng trắng, nên bỏ justify */
+  .post-body p { text-align: left; hyphens: manual; }
+  .list-title { font-size: 1.5rem; margin-top: 40px; }
+  .site-main { padding-bottom: 64px; }
+}
+
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .site-header, .site-footer, .comments { display: none; }
+  .post-body a { border: 0; color: inherit; }
+}
