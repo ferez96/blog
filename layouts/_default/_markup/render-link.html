@@ -1,0 +1,7 @@
+{{- $dest := .Destination -}}
+{{- if or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") (strings.HasPrefix $dest "//") (strings.HasPrefix $dest "mailto:") (strings.HasPrefix $dest "#") -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- else -}}
+{{- $clean := strings.TrimPrefix "/" $dest -}}
+<a href="{{ $clean | relURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}
