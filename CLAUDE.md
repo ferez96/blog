@@ -12,6 +12,30 @@ Hugo blog cá nhân, song ngữ. Live tại **https://ferez96.com/blog/**.
 - Deploy: push `main` → `.github/workflows/hugo.yml` → GitHub Pages. `public/` gitignored, không commit.
 - Verify trước khi báo xong: `hugo` phải exit 0 và link phải resolve (xem mục Verify).
 
+## Ai là tác giả
+
+Minh viết, Claude triển khai và phê bình. Ranh giới này đã bị vượt sáu lần trong một phiên, ba lần đi thẳng lên production, nên nó là rule cứng.
+
+- **Chi tiết tôi tự tra được (repo, `git log`, WebFetch, subagent) không được viết thẳng vào bản thảo bằng ngôi "tôi".** Đưa ra riêng, nói rõ nguồn, chờ Minh xác nhận rồi mới nhập vào bài. Lỗi nặng nhất phiên đó: suy ra một file vẫn còn trong repo rồi viết thành ký ức của Minh, publish, hoá ra file đã bị xoá ba tháng trước.
+- **Fact về đời Minh, dự án của Minh, quyết định của Minh: Minh là nguồn chân lý duy nhất.** Repo và log chỉ để đối chiếu và cảnh báo lệch, không để suy ra động cơ hay tình trạng. Code còn không có nghĩa là dự án còn.
+- **Không chế lý do cho quyết định của Minh.** Không biết tại sao thì hỏi, hoặc để trống. Đừng lấp.
+- **Phát hiện thú vị của tôi mặc định là không vào bài.** Nó chỉ vào khi Minh nói vào.
+- Được phê bình thẳng và gắt với tư cách độc giả. Không được tự viết lại thành giọng khác.
+- Thay đổi ảnh hưởng ra ngoài (tên thật, thông tin cá nhân, danh tính hiển thị) phải hỏi, kể cả khi đang được giao một việc kỹ thuật khác.
+
+## Đánh giá bản thảo
+
+Không dùng số đếm làm thước đo. Số từ đo hoạt động cắt, không đo bài có chặt hơn không.
+
+Cách kiểm đúng: bóc bài thành **luận điểm** và **dẫn chứng**, nối cạnh, rồi tìm bốn thứ:
+
+- Luận điểm không có cạnh vào (được tuyên bố chứ không được chứng minh)
+- Dẫn chứng mồ côi (không đỡ luận điểm nào trong bài)
+- Cạnh âm (dẫn chứng phá chính luận điểm nó phục vụ)
+- Dẫn chứng bị bắt gánh nhiều luận điểm cùng lúc
+
+Câu hỏi cho từng đoạn là "bỏ nó đi thì người đọc mất gì cần cho mạch chính", không phải "đoạn này dài bao nhiêu". Câu văn hay không phải lý do để giữ.
+
 ## Viết bài mới
 
 Mỗi bài là **một cặp file cùng slug**, cùng `date`, cùng nội dung – một ở `content/vi/posts/`, một ở `content/en/posts/`. Slug đặt tiếng Việt hay tiếng Anh đều được (repo đang có cả hai), miễn hai file trùng nhau.
