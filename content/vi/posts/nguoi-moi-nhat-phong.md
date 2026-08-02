@@ -2,6 +2,7 @@
 title: "Người Mới Nhất Phòng"
 date: 2026-07-11
 draft: false
+series: "Nhật ký học lại nghề"
 description: "Ngày thứ ba onboarding, tôi đưa ra một ý tưởng cả phòng chưa ai nghĩ tới, rồi hiểu ra tại sao chỉ người mới nhất mới nhìn thấy nó."
 ---
 

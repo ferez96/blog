@@ -2,6 +2,7 @@
 title: "I Built My Second Brain Wrong Twice"
 date: 2026-08-01
 draft: false
+series: "Relearning the trade"
 description: "The first time I turned it into a database. The second time I switched tools and made the exact same mistake. The third time it finally started giving something back."
 ---
 

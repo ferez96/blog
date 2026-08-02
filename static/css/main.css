@@ -143,6 +143,39 @@ body {
   margin: 22px 0 8px;
 }
 
+.post-series {
+  margin: 56px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.post-series-label {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 12px;
+}
+
+.post-series ol {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+}
+
+.post-series li:last-child { text-align: right; }
+
+.post-series a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.post-series a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
 .post-body {
   border-top: 1px solid var(--rule);
   padding-top: 44px;

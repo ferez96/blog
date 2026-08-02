@@ -2,6 +2,7 @@
 title: "Tôi Đã Xây Bộ Não Thứ Hai Sai Hai Lần"
 date: 2026-08-01
 draft: false
+series: "Nhật ký học lại nghề"
 description: "Lần đầu tôi biến nó thành database. Lần hai tôi đổi công cụ rồi lặp lại đúng cái sai đó. Tới lần ba thì nó mới bắt đầu trả lại thứ gì đó."
 ---
 

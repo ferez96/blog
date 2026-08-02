@@ -1,10 +1,38 @@
 {{ define "main" }}
 <article class="post">
   <h1 class="post-title">{{ .Title }}</h1>
-  <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+  <p class="post-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} · {{ if eq .Language.Lang "vi" }}cập nhật{{ else }}updated{{ end }} {{ .Lastmod.Format "2006-01-02" }}{{ end }}
+    · {{ .ReadingTime }} min read
+  </p>
   <div class="post-body">
     {{ .Content }}
   </div>
+  {{ with .Params.series }}
+    {{ $series := . }}
+    {{ $sorted := (where (where site.RegularPages "Params.series" $series) "Language.Lang" $.Language.Lang).ByDate }}
+    {{ $total := len $sorted }}
+    {{ if gt $total 1 }}
+      {{ $pos := 0 }}
+      {{ range $i, $p := $sorted }}
+        {{ if eq $p.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}
+      {{ end }}
+      <aside class="post-series">
+        <p class="post-series-label">{{ $series }} · {{ if eq $.Language.Lang "vi" }}bài{{ else }}post{{ end }} {{ add $pos 1 }}/{{ $total }}</p>
+        <ol>
+          {{ if gt $pos 0 }}
+            {{ $prev := index $sorted (sub $pos 1) }}
+            <li><a href="{{ $prev.RelPermalink }}">&larr; {{ $prev.Title }}</a></li>
+          {{ end }}
+          {{ if lt $pos (sub $total 1) }}
+            {{ $next := index $sorted (add $pos 1) }}
+            <li><a href="{{ $next.RelPermalink }}">{{ $next.Title }} &rarr;</a></li>
+          {{ end }}
+        </ol>
+      </aside>
+    {{ end }}
+  {{ end }}
 </article>
 {{ partial "comments.html" . }}
 {{ end }}

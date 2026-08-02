@@ -2,6 +2,7 @@
 title: "AI Is the Steam Engine of the 21st Century"
 date: 2026-04-28
 draft: false
+series: "Relearning the trade"
 description: "AI is decoupling software production capacity from human labor hours, just as the steam engine once decoupled manufacturing from human muscle."
 ---
 

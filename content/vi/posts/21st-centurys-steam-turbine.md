@@ -2,6 +2,7 @@
 title: "AI là Máy Hơi Nước của Thế Kỷ 21"
 date: 2026-04-28
 draft: false
+series: "Nhật ký học lại nghề"
 description: "AI đang tách năng lực sản xuất phần mềm ra khỏi số giờ lao động của con người, giống như máy hơi nước từng tách sản xuất khỏi sức người."
 ---
 

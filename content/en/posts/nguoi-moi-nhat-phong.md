@@ -2,6 +2,7 @@
 title: "The Newest One in the Room"
 date: 2026-07-11
 draft: false
+series: "Relearning the trade"
 description: "Three days into onboarding, I pitched an idea nobody in the room had thought of, then figured out why only the newest person could have seen it."
 ---
 
