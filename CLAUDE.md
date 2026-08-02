@@ -4,7 +4,7 @@ Hugo blog cá nhân, song ngữ. Live tại **https://ferez96.com/blog/**.
 
 ## Facts (đừng hỏi lại)
 
-- Live URL có subpath `/blog/`. `baseURL = "https://ferez96.com/blog"` trong `hugo.toml` là **đúng**, dù `CNAME` chỉ ghi `ferez96.com`.
+- Live URL có subpath `/blog/`, và `baseURL = "https://ferez96.com/blog"` trong `hugo.toml` là **đúng**. Lý do: `ferez96.com` thuộc về user site `ferez96/ferez96.github.io`, còn repo này là project site nên GitHub Pages phục vụ nó ở `ferez96.com/blog/`. Không phải do file `CNAME` nào cả, repo này **không có** `CNAME` và cũng không được thêm lại: domain đã bị user site claim nên Pages sẽ bỏ qua, `gh api repos/ferez96/blog/pages` trả `cname: null`.
 - `defaultContentLanguage = "en"`, `defaultContentLanguageInSubdir = false`:
   - EN nằm ở `/blog/posts/<slug>/` – **không có** `/en/` trong path.
   - VI nằm ở `/blog/vi/posts/<slug>/`.
