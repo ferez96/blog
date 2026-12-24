@@ -9,7 +9,7 @@
   --paper-deep: #f2ede2;
   --ink: #21201d;
   --ink-soft: #5c584f;
-  --ink-faint: #918b7e;
+  --ink-faint: #736d61;     /* đủ 4.5:1 trên --paper cho chữ nhỏ */
   --rule: #ddd6c7;
   --accent: #7a2e1e;
   --accent-soft: rgba(122, 46, 30, 0.35);
@@ -31,7 +31,7 @@
     --paper-deep: #232019;
     --ink: #e6e0d4;
     --ink-soft: #ada695;
-    --ink-faint: #7a7264;
+    --ink-faint: #968d7c;
     --rule: #38332a;
     --accent: #d98263;
     --accent-soft: rgba(217, 130, 99, 0.4);
@@ -59,11 +59,23 @@ body {
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* Link ẩn, chỉ hiện khi tab bàn phím vào */
+.skip { position: absolute; left: -999px; }
+.skip:focus {
+  left: 16px;
+  top: 12px;
+  padding: 6px 10px;
+  background: var(--paper);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
 /* --- header ------------------------------------------------------------- */
 .site-header { border-bottom: 1px solid var(--rule); }
 
 .site-header .inner {
-  max-width: var(--measure-wide);
+  max-width: calc(var(--measure-wide) + 48px);   /* + padding, để thẳng mép với danh sách */
   margin: 0 auto;
   padding: 18px 24px;
   display: flex;
@@ -91,6 +103,7 @@ body {
   letter-spacing: 0.08em;
 }
 .lang a {
+  padding: 8px 0 2px;       /* vùng chạm rộng hơn trên mobile */
   color: var(--ink-faint);
   text-decoration: none;
   text-transform: uppercase;
@@ -110,7 +123,7 @@ body {
   color: var(--ink-faint);
 }
 .site-footer .inner {
-  max-width: var(--measure-wide);
+  max-width: calc(var(--measure-wide) + 48px);   /* + padding, để thẳng mép với danh sách */
   margin: 0 auto;
   padding: 20px 24px;
   display: flex;
@@ -199,6 +212,17 @@ body {
   padding: 0.1em 0.09em 0 0;
 }
 
+/* Heading trong bài: chỉ để đọc được khi bài có dùng */
+.post-body h2, .post-body h3 {
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+  margin: 2em 0 0.7em;
+}
+.post-body h2 { font-size: 1.45em; }
+.post-body h3 { font-size: 1.2em; }
+
 .post-body strong { font-weight: 700; }
 .post-body em { font-style: italic; }
 
@@ -208,6 +232,22 @@ body {
   border-bottom: 1px solid var(--accent-soft);
 }
 .post-body a:hover { border-bottom-color: var(--accent); }
+
+/* Link ra ngoài blog: mũi tên nhỏ, nhạt, không tranh chỗ với chữ.
+   Phần sau dấu "/" dành cho trình đọc màn hình. */
+.post-body a[href^="http"]::after {
+  content: "\2060\2197\fe0e";
+  content: "\2060\2197\fe0e" / " (external site)";
+  margin-left: 0.12em;
+  font-family: var(--sans);
+  font-size: 0.68em;
+  vertical-align: 0.25em;
+  color: var(--ink-faint);
+}
+.post-body a[href^="http"]:lang(vi)::after {
+  content: "\2060\2197\fe0e";
+  content: "\2060\2197\fe0e" / " (trang ngoài)";
+}
 
 .post-body code {
   font-family: var(--mono);
@@ -291,10 +331,11 @@ body {
 .post-list { list-style: none; margin: 0; padding: 0; }
 
 .post-list li {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 20px;
-  padding: 18px 0;
+  gap: 4px 24px;
+  padding: 22px 0;
   border-bottom: 1px solid var(--rule);
 }
 .post-list li:first-child { border-top: 1px solid var(--rule); }
@@ -302,14 +343,22 @@ body {
 .post-list a {
   color: var(--ink);
   text-decoration: none;
-  font-size: 1.1rem;
+  font-size: 1.2em;
   line-height: 1.35;
+  text-wrap: balance;
 }
 .post-list a:hover { color: var(--accent); }
 
+.post-list p {
+  grid-column: 1;
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 .post-list time {
-  margin-left: auto;
-  flex-shrink: 0;
   font-family: var(--sans);
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -317,13 +366,14 @@ body {
   white-space: nowrap;
 }
 
+.list-page > p a { color: var(--accent); }
+
 .empty { color: var(--ink-soft); font-style: italic; }
 
 /* --- comments ----------------------------------------------------------- */
 .comments {
   max-width: var(--measure);
   margin: 72px auto 0;
-  padding: 0 24px;
   border-top: 1px solid var(--rule);
 }
 .comments h2 {
@@ -344,6 +394,9 @@ body {
   /* measure hẹp + justify không ngắt từ dễ hở khoảng trắng, nên bỏ justify */
   .post-body p { text-align: left; hyphens: manual; }
   .list-title { font-size: 1.5rem; margin-top: 40px; }
+  /* ngày lên trên tiêu đề, để tiêu đề được dùng hết bề ngang */
+  .post-list li { grid-template-columns: minmax(0, 1fr); }
+  .post-list time { order: -1; }
   .site-main { padding-bottom: 64px; }
 }
 

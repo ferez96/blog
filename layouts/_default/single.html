@@ -4,7 +4,7 @@
   <p class="post-meta">
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
     {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }} · {{ if eq .Language.Lang "vi" }}cập nhật{{ else }}updated{{ end }} {{ .Lastmod.Format "2006-01-02" }}{{ end }}
-    · {{ .ReadingTime }} min read
+    · {{ .ReadingTime }} {{ if eq .Language.Lang "vi" }}phút đọc{{ else }}min read{{ end }}
   </p>
   <div class="post-body">
     {{ .Content }}
