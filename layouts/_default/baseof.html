@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light dark">
   {{ if ne .Kind "404" }}{{ partial "head-meta.html" . }}{{ end }}
   <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v={{ substr (md5 (readFile "static/css/main.css")) 0 8 }}">
   {{ with site.Home.OutputFormats.Get "rss" }}
     {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
   {{ end }}
