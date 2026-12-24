@@ -8,7 +8,7 @@
     {{ end }}
   </ul>
   {{ else }}
-  <p class="empty">No entries found.</p>
+  <p class="empty">{{ if eq site.Language.Lang "vi" }}Chưa có bài nào.{{ else }}No posts yet.{{ end }}</p>
   {{ end }}
 </div>
 {{ end }}
