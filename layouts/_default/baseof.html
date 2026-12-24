@@ -6,6 +6,7 @@
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta name="color-scheme" content="light dark">
+  {{ if ne .Kind "404" }}{{ partial "head-meta.html" . }}{{ end }}
   <link rel="icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}">
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   {{ with site.Home.OutputFormats.Get "rss" }}
@@ -13,6 +14,7 @@
   {{ end }}
 </head>
 <body>
+  <a class="skip" href="#main">{{ if eq site.Language.Lang "vi" }}Tới nội dung{{ else }}Skip to content{{ end }}</a>
   <header class="site-header">
     <div class="inner">
       <a class="brand" href="{{ .Site.Home.RelPermalink }}">{{ site.Title }}</a>
@@ -25,7 +27,7 @@
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main">
     {{ block "main" . }}{{ end }}
   </main>
 

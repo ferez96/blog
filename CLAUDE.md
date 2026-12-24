@@ -106,6 +106,8 @@ Cả hai: URL ngoài (`http://`, `https://`, `//`, `mailto:`, `#`) giữ nguyên
 Hướng "print editorial": chữ serif, nền giấy, cột hẹp. **CSS thuần trong [static/css/main.css](static/css/main.css), không framework, không CDN.** Bootstrap đã gỡ hẳn, đừng thêm lại class kiểu `mb-3`, `d-flex`, `img-fluid`, chúng không còn nghĩa gì.
 
 - Token nằm ở `:root`, có sẵn bản dark qua `prefers-color-scheme`. Đổi màu thì sửa token, đừng hardcode rải rác.
+- Portfolio (`ferez96/portfolio`, `app/global.css`) dùng chung bộ token màu và font này. Đổi ở đây thì đổi cả bên đó.
+- `description` trong frontmatter hiện ở trang danh sách, dưới tiêu đề. Bài không có thì bỏ trống dòng đó.
 - `--measure: 34rem` là bề rộng cột chữ trong bài, `--measure-wide: 46rem` cho header/footer/trang danh sách.
 - **Drop cap dùng `.post-body > p:first-of-type`, phải có dấu `>`.** Bỏ `>` là nó ăn nhầm vào `<p>` bên trong `<blockquote>` mở bài; hai bài `21st-centurys-steam-turbine` đang mở bằng blockquote nên sẽ dính ngay.
 - `text-align: justify` + `hyphens: auto` áp cho desktop. Tiếng Việt viết rời từng âm tiết nên nhiều điểm ngắt, justify ăn đẹp; tiếng Anh thì nhờ `hyphens` cứu. Mobile bỏ justify vì cột quá hẹp.
