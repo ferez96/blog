@@ -233,6 +233,22 @@ body {
 }
 .post-body a:hover { border-bottom-color: var(--accent); }
 
+/* Link ra ngoài blog: mũi tên nhỏ, nhạt, không tranh chỗ với chữ.
+   Phần sau dấu "/" dành cho trình đọc màn hình. */
+.post-body a[href^="http"]::after {
+  content: "\2060\2197\fe0e";
+  content: "\2060\2197\fe0e" / " (external site)";
+  margin-left: 0.12em;
+  font-family: var(--sans);
+  font-size: 0.68em;
+  vertical-align: 0.25em;
+  color: var(--ink-faint);
+}
+.post-body a[href^="http"]:lang(vi)::after {
+  content: "\2060\2197\fe0e";
+  content: "\2060\2197\fe0e" / " (trang ngoài)";
+}
+
 .post-body code {
   font-family: var(--mono);
   font-size: 0.78em;
