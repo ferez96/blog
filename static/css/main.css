@@ -51,7 +51,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;       /* rem như --measure, để cỡ chữ và cột cùng phóng */
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -275,7 +275,7 @@ body {
   font-style: italic;
   text-align: center;
 }
-.post-body blockquote p { text-align: center; }
+.post-body blockquote p { text-align: center; text-wrap: balance; }
 
 .post-body img {
   display: block;
@@ -388,7 +388,7 @@ body {
 
 /* --- mobile ------------------------------------------------------------- */
 @media (max-width: 640px) {
-  body { font-size: 18px; }
+  body { font-size: 1.125rem; }
   .post-title { font-size: 1.85rem; margin-top: 48px; }
   .post-body { padding-top: 32px; }
   /* measure hẹp + justify không ngắt từ dễ hở khoảng trắng, nên bỏ justify */
