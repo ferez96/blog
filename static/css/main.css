@@ -97,6 +97,7 @@ body {
 .lang {
   margin-left: auto;
   display: flex;
+  white-space: nowrap;      /* "Tiếng Việt" không rớt dòng trên máy nhỏ */
   gap: 10px;
   font-family: var(--sans);
   font-size: 12px;
